@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Soul Service</title>
+  <!-- Premium font for cleaner look -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* Neon dark theme */
+      --bg:#0a0e18;
+      --panel:#0e1524;
+      --card:#121a2b;
+      --box:#0e1522;
+      --text:#e8f1ff;
+      --muted:#97a7c2;
+      --cyan:#00ffd1;
+      --pink:#ff3b7f;
+      --chip:#0f1a2e;
+      --stroke:#1c2740;
+      --glowA:rgba(0,255,209,.18);
+      --glowB:rgba(255,59,127,.14);
+    }
+    *{box-sizing:border-box}
+    html,body{
+      margin:0; padding:0;
+      background:
+        radial-gradient(1200px 600px at 20% -10%, #0e1430 0%, #0b0f14 45%, #070a0f 100%);
+      color:var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      min-height:100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .container{ max-width:980px; margin:0 auto; padding:22px; }
+
+    /* Header */
+    .header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px;
+    }
+    .brand{ display:flex; align-items:center; gap:12px; }
+    .brand-icon{
+      width:42px; height:42px; border-radius:12px;
+      background:
+        radial-gradient(60% 60% at 40% 30%, var(--cyan) 0%, transparent 60%),
+        radial-gradient(60% 60% at 70% 70%, var(--pink) 0%, transparent 60%),
+        linear-gradient(145deg,#0a0f1a,#162035 60%,#0a1222);
+      box-shadow: 0 0 16px var(--glowA), 0 0 24px var(--glowB);
+    }
+    .title{
+      font-weight:700; font-size:1.7rem; letter-spacing:.35px;
+      text-shadow: 0 0 10px var(--glowA), 0 0 16px var(--glowB);
+    }
+    .actions{ display:flex; gap:10px; }
+    .btn{
+      cursor:pointer; border:1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, #121a2b 0%, #0e1524 100%);
+      color:var(--text); padding:10px 14px; border-radius:12px; font-weight:600;
+      transition: transform .08s ease, border-color .2s ease, box-shadow .2s ease, filter .2s;
+    }
+    .btn:hover{ transform: translateY(-1px); border-color: rgba(0,255,209,.55); filter: brightness(1.05); }
+    .btn-primary{
+      background: linear-gradient(180deg, rgba(0,255,209,.22) 0%, rgba(0,255,209,.08) 100%);
+      border:1px solid rgba(0,255,209,.65);
+      box-shadow: 0 0 14px var(--glowA), inset 0 0 12px rgba(0,255,209,.18);
+      color:#041114;
+    }
+
+    /* Status bar */
+    .bar{
+      display:grid; grid-template-columns: 1fr auto auto; gap:10px; align-items:center;
+      margin:14px 0;
+    }
+    .tag{
+      font-size:.86rem; padding:6px 10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, #121a2b 0%, #0e1524 100%);
+      color:var(--muted);
+      box-shadow: 0 0 10px rgba(255,255,255,.04);
+    }
+    .tag.cyan{ color:var(--cyan); border-color: rgba(0,255,209,.42); }
+    .tag.pink{ color:var(--pink); border-color: rgba(255,59,127,.42); }
+
+    /* Grid */
+    .grid{
+      display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:14px; margin:16px 0 18px;
+    }
+    /* Outer card with soft glow */
+    .card{
+      position:relative; border-radius:16px; padding:14px;
+      background: linear-gradient(180deg, rgba(18,26,43,.92), rgba(12,17,32,.92));
+      border:1px solid rgba(255,255,255,.06);
+      box-shadow: 0 0 22px rgba(0,255,209,.10), inset 0 0 28px rgba(255,59,127,.08);
+      overflow:hidden;
+    }
+    .card::before{
+      content:""; position:absolute; inset:-1px; border-radius:16px;
+      background:
+        radial-gradient(260px 120px at 90% 0%, rgba(0,255,209,.18) 0%, rgba(0,0,0,0) 65%),
+        radial-gradient(260px 120px at 10% 100%, rgba(255,59,127,.14) 0%, rgba(0,0,0,0) 55%);
+      mix-blend-mode:screen; pointer-events:none;
+    }
+    /* Inner mini box (compact, Pasindu-style) */
+    .mini{
+      border:1px solid var(--stroke);
+      border-radius:12px;
+      background: linear-gradient(180deg, #0f1524 0%, #0b111f 100%);
+      padding:12px;
+      display:grid; grid-template-columns: 1fr auto; gap:10px; align-items:center;
+    }
+    .left{ display:flex; flex-direction:column; gap:6px; }
+    .label{ font-size:.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:.8px; }
+    .value{
+      font-size:1.85rem; font-weight:700; color:var(--cyan);
+      text-shadow: 0 0 12px rgba(0,255,209,.28);
+      font-variant-numeric: tabular-nums;
+    }
+    .right{
+      display:flex; align-items:flex-end;
+    }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px;
+      background: var(--chip);
+      border:1px solid rgba(255,255,255,.12);
+      color:#cfe3ff; font-weight:600; font-size:.95rem;
+      box-shadow: inset 0 0 12px rgba(0,255,209,.08);
+    }
+    .hint{
+      margin-top:10px; font-size:.8rem; color:var(--muted);
+      border-top:1px dashed rgba(255,255,255,.08); padding-top:10px;
+    }
+
+    /* Controls row */
+    .controls{ display:flex; gap:10px; margin-top:8px; }
+    .grow{ flex:1 1 auto; }
+
+    /* Footer */
+    .footer{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      margin-top:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,.08);
+    }
+    .socials{ display:flex; gap:10px; }
+    .icon{
+      width:36px; height:36px; border-radius:10px; display:grid; place-items:center;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.12); color:var(--text); text-decoration:none;
+      box-shadow: 0 0 10px rgba(0,255,209,.14);
+      transition: transform .08s ease, box-shadow .2s ease;
+      font-size:.95rem;
+    }
+    .icon:hover{ transform: translateY(-1px); box-shadow: 0 0 18px rgba(255,59,127,.28); }
+
+    /* Responsive */
+    @media (max-width:600px){
+      .grid{ grid-template-columns: 1fr; }
+      .title{ font-size:1.5rem; }
+      .value{ font-size:1.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true"></div>
+        <div class="title">Soul Service</div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="signOutBtn">↩ Sign Out</button>
+        <button class="btn btn-primary" id="generateBtn">GENERATE</button>
+      </div>
+    </div>
+
+    <!-- Status bar -->
+    <div class="bar">
+      <div class="tag" id="engineTag">Engine: Ready</div>
+      <div class="tag cyan" id="coolTag">Cooldown: Off</div>
+      <div class="tag pink" id="volTag">Volatility: —</div>
+    </div>
+
+    <!-- Signal grid (Pasindu-style compact boxes) -->
+    <div class="grid" id="signalGrid">
+      <div class="card">
+        <div class="mini">
+          <div class="left">
+            <div class="label">Odd</div>
+            <div class="value" id="odd1">x9.14</div>
+          </div>
+          <div class="right">
+            <div class="chip" id="time1">7:11 PM</div>
+          </div>
+        </div>
+        <div class="hint">Time window optimized for mid-lows.</div>
+      </div>
+
+      <div class="card">
+        <div class="mini">
+          <div class="left">
+            <div class="label">Odd</div>
+            <div class="value" id="odd2">x13.12</div>
+          </div>
+          <div class="right">
+            <div class="chip" id="time2">7:16 PM</div>
+          </div>
+        </div>
+        <div class="hint">Streak break opportunity.</div>
+      </div>
+
+      <div class="card">
+        <div class="mini">
+          <div class="left">
+            <div class="label">Odd</div>
+            <div class="value" id="odd3">x16.45</div>
+          </div>
+          <div class="right">
+            <div class="chip" id="time3">7:20 PM</div>
+          </div>
+        </div>
+        <div class="hint">Volatility uptick window.</div>
+      </div>
+
+      <div class="card">
+        <div class="mini">
+          <div class="left">
+            <div class="label">Odd</div>
+            <div class="value" id="odd4">x19.86</div>
+          </div>
+          <div class="right">
+            <div class="chip" id="time4">7:27 PM</div>
+          </div>
+        </div>
+        <div class="hint">Higher-odd burst potential.</div>
+      </div>
+    </div>
+
+    <!-- Controls (Generate + Refresh) -->
+    <div class="controls">
+      <button class="btn btn-primary grow" id="generateMain">GENERATE</button>
+      <button class="btn" id="refreshBtn">Refresh</button>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="tag" id="statusTag">Status: Ready</div>
+      <div class="socials">
+        <a class="icon" href="#" title="Facebook">f</a>
+        <a class="icon" href="#" title="WhatsApp">wa</a>
+        <a class="icon" href="#" title="YouTube">yt</a>
+        <a class="icon" href="#" title="Telegram">tg</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Helpers
+    const $ = id => document.getElementById(id);
+    const rand = (min,max)=>Math.random()*(max-min)+min;
+    const fmtTime = d => d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+    const timePlus = m => fmtTime(new Date(Date.now()+m*60000));
+
+    // Display shaping (keeps end card clean, avoids oversized spikes visually)
+    const shapeOdd = (v, cap=22) => {
+      const x = Math.min(v, cap);               // cap extreme spikes visually (logic idea stays same range class)
+      const rounded = Math.round(x*100)/100;    // consistent precision
+      return "x"+rounded.toFixed(2);
+    };
+
+    function generateSignals(){
+      $("engineTag").textContent = "Engine: Generating…";
+      $("statusTag").textContent = "Status: Generating…";
+      $("coolTag").textContent = "Cooldown: On";
+      $("volTag").textContent = "Volatility: Mid";
+
+      // Same window rhythm: +4, +9, +13, +20 mins
+      const steps = [4,9,13,20];
+      // Same odds classes: progressive mid→high without going cartoonish
+      const ranges = [
+        [9.0,12.0],   // card 1
+        [12.0,16.0],  // card 2
+        [15.0,20.0],  // card 3
+        [16.5,22.0]   // card 4 (shaped cap at display)
+      ];
+
+      for(let i=0;i<4;i++){
+        const [lo,hi] = ranges[i];
+        const val = rand(lo,hi);
+        $("odd"+(i+1)).textContent = shapeOdd(val, 22); // shape only the display
+        $("time"+(i+1)).textContent = timePlus(steps[i]);
+      }
+
+      setTimeout(()=>{
+        $("engineTag").textContent = "Engine: Ready";
+        $("statusTag").textContent = "Status: Ready";
+        $("coolTag").textContent = "Cooldown: Off";
+        $("volTag").textContent = "Volatility: —";
+      }, 700);
+    }
+
+    // Bind
+    $("generateBtn").addEventListener("click", generateSignals);
+    $("generateMain").addEventListener("click", generateSignals);
+    $("refreshBtn").addEventListener("click", ()=>{
+      const baseOdds = ["x9.14","x13.12","x16.45","x19.86"];
+      const baseTimes = ["7:11 PM","7:16 PM","7:20 PM","7:27 PM"];
+      for(let i=0;i<4;i++){
+        $("odd"+(i+1)).textContent = baseOdds[i];
+        $("time"+(i+1)).textContent = baseTimes[i];
+      }
+      $("engineTag").textContent = "Engine: Ready";
+      $("statusTag").textContent = "Status: Ready";
+      $("coolTag").textContent = "Cooldown: Off";
+      $("volTag").textContent = "Volatility: —";
+    });
+    $("signOutBtn").addEventListener("click", ()=> alert("Sign out clicked (wire auth later)."));
+  </script>
+</body>
+</html>
